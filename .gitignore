@@ -1,0 +1,7 @@
+# 큰 자료와 만들어지는 파일
+data/
+*.so
+__pycache__/
+*.pyc
+.DS_Store
+.env
