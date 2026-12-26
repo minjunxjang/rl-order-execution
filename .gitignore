@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 .DS_Store
 .env
+# 50MB가 넘는 주문별 비용표. export_tables.py가 만든다
+results/09_order_level_comparison.csv
+results/figures/*.pdf

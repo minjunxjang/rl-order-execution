@@ -102,12 +102,12 @@ def tests(x, b=3):
     )
 
 
-def orders(coins=CO, d=500):
+def orders(coins=CO, d=500, folder="orders"):
     """one row per order: side 1 sells the perpetual (entry), side 0 buys it back (exit)"""
     F = []
     for c in coins:
         for a in BK:
-            z = np.load(f"{DATA}/orders/{c}_{a}.npz")
+            z = np.load(f"{DATA}/{folder}/{c}_{a}.npz")
             m = len(z["s"])
             for side, sl in ((1, slice(0, m)), (0, slice(m, 2 * m))):
                 f = dict(coin=np.full(m, c), block=a, day=z["day"], sec=z["sec"], side=side)

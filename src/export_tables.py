@@ -494,5 +494,18 @@ sheet(
     "지표의 정의",
     {"지표": 34, "계산식": 66, "참고": 70},
 )
+if os.path.exists(OUT + "10_latency_performance.csv"):
+    sheet(
+        "Latency Performance",
+        pd.read_csv(OUT + "10_latency_performance.csv"),
+        "2026년 7월, 다섯 지연. role이 test인 500ms와 900ms가 판정용이고 sensitivity는 민감도 분석이다. 투자 성과는 자기자본 기준",
+        {"section": 17, "Metrics": 50, "role": 12},
+    )
+    sheet(
+        "Latency Comparison",
+        pd.read_csv(OUT + "11_latency_comparison.csv"),
+        "비교 대상의 비용 - 강화학습의 비용 (왕복 bp, 19일). extra_로 시작하는 열은 강화학습이 더한 수익",
+        {"comparison": 14, "role": 12},
+    )
 W.save(OUT + "research_results.xlsx")
 print("saved", os.listdir(OUT), "new coins", NEW)

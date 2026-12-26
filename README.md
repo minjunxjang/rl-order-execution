@@ -8,12 +8,17 @@
 
 | 지연 | 시장가 | 지정가 | 단순 규칙 | **강화학습** | 단순 규칙 대비 이득 |
 | --- | --- | --- | --- | --- | --- |
-| 500ms | 29.75 | 25.15 | 24.97 | **24.77** | 0.19bp (t값 13.8) |
-| 900ms | 29.75 | 25.24 | 25.13 | **24.95** | 0.18bp (t값 14.7) |
+| 200ms | 29.74 | 25.00 | 24.67 | **24.47** | 0.20bp (t값 13.0) |
+| **500ms** | 29.75 | 25.15 | 24.97 | **24.77** | 0.19bp (t값 13.8) |
+| **900ms** | 29.75 | 25.24 | 25.13 | **24.95** | 0.18bp (t값 14.7) |
+| 1,200ms | 29.75 | 25.30 | 25.22 | **25.05** | 0.17bp (t값 14.7) |
+| 1,500ms | 29.75 | 25.36 | 25.28 | **25.12** | 0.17bp (t값 10.7) |
+
+굵은 지연(500, 900ms)이 시험 전에 정한 판정용이고, 나머지는 민감도 분석입니다.
 
 | 가설 | 결과 | 판정 |
 | --- | --- | --- |
-| H1. 더 싸게 체결하는가 | 두 지연에서 시장가, 지정가, 단순 규칙보다 모두 쌌다 | 확인 (작은 주문) |
+| H1. 더 싸게 체결하는가 | 500ms와 900ms에서 시장가, 지정가, 단순 규칙보다 모두 쌌다 | 확인 (작은 주문) |
 | H2. 수익을 늘리는가 | 단순 규칙 대비 연 0.004%p | 양수지만 경제적 의미는 거의 없음 |
 | H3. 순수익이 양수인가 | 연 0.65% (자기자본 기준, 국채 이자를 뺀 값, t값 2.9) | 확인 |
 
@@ -95,9 +100,10 @@ cd src
 | 7. 투자 문턱과 순수익 | `python3 select_thresholds.py`, `python3 test_net_profit.py ../data/final.json` |
 | 8. 지연 민감도 | `python3 latency_jul2026.py SOL 11 15`, `python3 latency_summary_jul2026.py` |
 | 9. 주문별 분석 | `python3 order_detail.py SOL`, `python3 fill_assumptions.py BTC ETH SOL` |
-| 10. 표와 그래프 | `analyze_execution.py`, `analyze_funding.py`, `analyze_sampling.py`, `analyze_robustness.py`, `analyze_thresholds.py`, `analyze_newcoins.py`, `figures.py`, `export_tables.py` |
+| 10. 다섯 지연의 상세 분석 | `python3 order_detail_latency.py SOL` (BTC, ETH도), `python3 analyze_latency.py` |
+| 11. 표와 그래프 | `analyze_execution.py`, `analyze_funding.py`, `analyze_sampling.py`, `analyze_robustness.py`, `analyze_thresholds.py`, `analyze_newcoins.py`, `figures.py`, `export_tables.py` |
 
-학습을 건너뛰려면 `python3 unpack_policies.py`로 저장된 정책을 `data/`에 풀어 씁니다. 2025년 12월과 새 코인은 이름 끝이 `_dec2025`, `_newcoins`인 파일을 씁니다.
+학습된 정책은 `python3 unpack_policies.py`로 `data/`에 풀 수 있습니다. 9, 10단계는 정책 말고도 5, 8단계가 남기는 비용 파일이 있어야 합니다. 2025년 12월과 새 코인은 이름 끝이 `_dec2025`, `_newcoins`인 파일을 씁니다.
 
 ## 학습과 시험의 분리
 
