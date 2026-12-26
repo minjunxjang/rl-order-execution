@@ -33,7 +33,7 @@ for a, d in zip(ax, (500, 900)):
         )
     a.set_yticks(range(4), PN[::-1])
     a.set_ylim(-0.5, 3.7)
-    a.set_xlim(24.2, 30.3)
+    a.set_xlim(23.6, 30.3)
     a.set_title(f"{d} ms latency")
     a.set_xlabel("Average cost per round trip (bp, fees included), ± 95% CI")
     a.grid(axis="y", visible=False)
